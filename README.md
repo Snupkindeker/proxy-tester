@@ -1,3 +1,5 @@
+[English](README.md) | [Русский](README.ru.md)
+
 # proxy-tester
 
 Fast multithreaded proxy tester for HTTP, HTTPS, and SOCKS5 proxies.
