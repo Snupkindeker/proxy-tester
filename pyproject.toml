@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "proxy-tester"
+name = "simple-proxy-tester"
 version = "0.2.0"
 description = "Fast multithreaded proxy tester for HTTP, HTTPS and SOCKS5 proxies"
 readme = "README.md"
