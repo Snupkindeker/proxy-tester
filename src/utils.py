@@ -1,3 +1,7 @@
+import aiohttp
+from aiohttp import ClientSession, BasicAuth
+
+
 def is_valid_ipv4(inp: str) -> bool:
     inp = inp.strip()
     if inp.count(".") != 3: return False
@@ -74,3 +78,35 @@ def is_valid_proxy(inp: str) -> bool:
     if not is_valid_ip_port(ip_port): return False
 
     return True
+
+def is_valid_test_result(result: dict[str, list[str]]) -> bool:
+    if not isinstance(result, dict): return False
+    if None in (result.get("passed"), result.get("failed")): return False
+    if not isinstance(result.get("passed"), list) or not isinstance(result.get("failed"), list): return False
+    for i in result.get("passed"):
+        if not is_valid_proxy(i): return False
+    for i in result.get("failed"):
+        if not is_valid_proxy(i): return False
+    return True
+
+def format_result(result: dict[str, list[str]]) -> str:
+    if not is_valid_test_result(result): raise ValueError("Invalid test result")
+
+    passed: str = "\n".join(result["passed"])
+    failed: str = "\n".join(result["failed"])
+
+    return f"""---------- PROXY TEST RESULTS ----------
+---------- ✅ PASSED ----------
+{passed}
+---------- ❌ FAILED ----------
+{failed}"""
+
+def get_client_sessions(result: dict[str, list[str]]) -> list[ClientSession]:
+    if not is_valid_test_result(result): raise ValueError("Invalid test result")
+
+    sessions: list[ClientSession] = []
+    for proxy in result.get("passed"):
+        session = ClientSession(proxy=proxy)
+        sessions.append(session)
+
+    return sessions
