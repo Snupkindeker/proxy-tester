@@ -22,16 +22,7 @@
 ## Установка
 
 ```bash
-git clone https://github.com/Snupkindeker/proxy-tester.git
-cd proxy-tester
-
-pip install -r requirements.txt
-```
-
-Или как редактируемый пакет:
-
-```bash
-pip install -e .
+pip install simple-proxy-tester
 ```
 
 ## Быстрый старт
