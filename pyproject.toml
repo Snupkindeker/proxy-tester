@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proxy-tester"
+version = "0.1.0"
+description = "Fast multithreaded proxy tester for HTTP, HTTPS and SOCKS5 proxies"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Snupkindeker" },
+]
+keywords = ["proxy", "proxy-checker", "proxy-tester", "socks5", "http"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "requests",
+    "requests[socks]",
+    "aiohttp",
+    "aiohttp-socks",
+]
+
+[project.urls]
+Homepage = "https://github.com/Snupkindeker/proxy-tester"
+Repository = "https://github.com/Snupkindeker/proxy-tester"
+Issues = "https://github.com/Snupkindeker/proxy-tester/issues"
+
+[tool.setuptools]
+packages = ["src"]
