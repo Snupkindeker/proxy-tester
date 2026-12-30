@@ -25,33 +25,11 @@
 pip install simple-proxy-tester
 ```
 
-## Быстрый старт
-
-Создайте файл `proxies.json` в корне проекта — JSON-массив строк с прокси:
-
-```json
-[
-  "http://1.2.3.4:8080",
-  "socks5://5.6.7.8:1080",
-  "http://[2001:db8::1]:3128"
-]
-```
-
-Запустите тестер из корня проекта:
-
-```bash
-python -m src.tester
-```
-
-По умолчанию прокси проверяются по `https://www.cloudflare.com/cdn-cgi/trace` через `test_cloudflare`. Чтобы использовать другую функцию проверки, отредактируйте блок `__main__` в `src/tester.py` (например, `test_google`).
-
-После `pip install -e .` та же команда работает из любого каталога.
-
 ## Использование как библиотеки
 
 ```python
-from src.tester import ProxyTester
-from src.test_funcs import test_cloudflare
+from proxy_tester.tester import ProxyTester
+from proxy_tester.test_funcs import test_cloudflare
 
 proxies = [
     "http://1.2.3.4:8080",
@@ -76,7 +54,7 @@ result = tester.test_json("proxies.json", test_cloudflare)
 ### Проверка через Google
 
 ```python
-from src.test_funcs import test_google
+from proxy_tester.test_funcs import test_google
 
 result = tester.test_json("proxies.json", test_google)
 ```
@@ -110,7 +88,7 @@ result = tester.test_list(proxies, test_custom)
 
 ```
 proxy-tester/
-├── src/
+├── src/proxy_tester/
 │   ├── tester.py       # Класс ProxyTester + точка входа
 │   ├── utils.py        # Валидация и вспомогательные функции
 │   └── test_funcs.py   # Готовые функции проверки прокси

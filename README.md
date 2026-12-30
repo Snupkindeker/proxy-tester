@@ -25,33 +25,11 @@ Fast multithreaded proxy tester for HTTP, HTTPS, and SOCKS5 proxies.
 pip install simple-proxy-tester
 ```
 
-## Quick start
-
-Create a `proxies.json` file in the project root — a JSON array of proxy strings:
-
-```json
-[
-  "http://1.2.3.4:8080",
-  "socks5://5.6.7.8:1080",
-  "http://[2001:db8::1]:3128"
-]
-```
-
-Run the tester from the project root:
-
-```bash
-python -m src.tester
-```
-
-By default it checks each proxy against `https://www.cloudflare.com/cdn-cgi/trace` using `test_cloudflare`. To use a different check function, edit the `__main__` block in `src/tester.py` (e.g. use `test_google`).
-
-After `pip install -e .`, the same command works from any directory.
-
 ## Usage as a library
 
 ```python
-from src.tester import ProxyTester
-from src.test_funcs import test_cloudflare
+from proxy_tester.tester import ProxyTester
+from proxy_tester.test_funcs import test_cloudflare
 
 proxies = [
     "http://1.2.3.4:8080",
@@ -76,7 +54,7 @@ result = tester.test_json("proxies.json", test_cloudflare)
 ### Using the Google check
 
 ```python
-from src.test_funcs import test_google
+from proxy_tester.test_funcs import test_google
 
 result = tester.test_json("proxies.json", test_google)
 ```
@@ -110,7 +88,7 @@ result = tester.test_list(proxies, test_custom)
 
 ```
 proxy-tester/
-├── src/
+├── src/proxy_tester/
 │   ├── tester.py       # ProxyTester class + entry point
 │   ├── utils.py        # Validation and result helpers
 │   └── test_funcs.py   # Predefined proxy check functions

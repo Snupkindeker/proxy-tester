@@ -2,8 +2,8 @@ import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from io import TextIOBase
-from src.utils import is_valid_proxy
-from src.test_funcs import test_cloudflare
+from .utils import is_valid_proxy
+from .test_funcs import test_cloudflare
 
 logger = logging.getLogger(__name__)
 

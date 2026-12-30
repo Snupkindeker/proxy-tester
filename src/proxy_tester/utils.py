@@ -1,5 +1,4 @@
-import aiohttp
-from aiohttp import ClientSession, BasicAuth
+from aiohttp import ClientSession
 
 
 def is_valid_ipv4(inp: str) -> bool:
