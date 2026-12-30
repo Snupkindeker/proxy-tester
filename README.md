@@ -22,16 +22,7 @@ Fast multithreaded proxy tester for HTTP, HTTPS, and SOCKS5 proxies.
 ## Installation
 
 ```bash
-git clone https://github.com/Snupkindeker/proxy-tester.git
-cd proxy-tester
-
-pip install -r requirements.txt
-```
-
-Or install as an editable package:
-
-```bash
-pip install -e .
+pip install simple-proxy-tester
 ```
 
 ## Quick start
