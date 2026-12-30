@@ -4,8 +4,7 @@ from src.utils import is_valid_proxy
 
 
 class ProxyTester:
-    def __init__(self, timeout: int = 30, threads: int = 500):
-        self.timeout = timeout
+    def __init__(self, threads: int = 500):
         self.threads = threads
 
     def test_proxy(self, proxy: str, func) -> bool:
