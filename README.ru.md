@@ -1,3 +1,5 @@
+[English](README.md) | [Русский](README.ru.md)
+
 # proxy-tester
 
 Быстрый многопоточный тестер прокси для HTTP, HTTPS и SOCKS5.
